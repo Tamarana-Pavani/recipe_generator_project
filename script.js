@@ -298,7 +298,7 @@ note:
             }
         } catch (error) {
             console.error('Error:', error);
-            alert('Failed to generate recipe. Please try again.');
+            alert(`Failed to generate recipe. Please try again. Error: ${error.message}`);
         } finally {
             hideLoading();
         }
