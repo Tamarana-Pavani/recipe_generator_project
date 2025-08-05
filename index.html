@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recipe Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-section">
+            <div class="auth-form" id="login-form">
+                <h2>Login</h2>
+                <input type="text" id="login-username" placeholder="Username" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button id="login-btn">Login</button>
+                <p>Don't have an account? <a href="#" id="show-register-form">Register</a></p>
+                <p id="login-error" class="error-message"></p>
+            </div>
+            <div class="auth-form" id="register-form" style="display: none;">
+                <h2>Register</h2>
+                <input type="text" id="register-username" placeholder="Username" required>
+                <input type="password" id="register-password" placeholder="Password" required>
+                <input type="text" id="register-name" placeholder="Your Name" required>
+                <p>Any health conditions?</p>
+                <label><input type="checkbox" id="heart-problem">Heart Problem</label>
+                <label><input type="checkbox" id="high-bp">High BP</label>
+                <label><input type="checkbox" id="low-bp">Low BP</label>
+                <label><input type="checkbox" id="sugar">Sugar (Diabetes)</label>
+                <input type="text" id="other-health" placeholder="Any other health conditions">
+                <button id="register-btn">Register</button>
+                <p>Already have an account? <a href="#" id="show-login-form">Login</a></p>
+                <p id="register-error" class="error-message"></p>
+            </div>
+        </div>
+
+        <div class="recipe-generator" style="display: none;">
+            <h1> Sinx recipe  AI</h1>
+            <p class="subtitle">Transform ingredients into delicious recipes</p>
+            
+            <div class="input-section">
+                <div class="text-input">
+                    <textarea id="ingredients" placeholder="Enter your ingredients (e.g., chicken, rice, tomatoes...)"></textarea>
+                </div>
+                
+                <div class="or-divider">
+                    <span>OR</span>
+                </div>
+                
+                <div class="image-upload">
+                    <label for="image-input" class="upload-btn" id="upload-label">
+                        <span class="upload-icon">📸</span>
+                        <span class="upload-text">Upload a photo of your ingredients</span>
+                    </label>
+                    <input type="file" id="image-input" accept="image/*">
+                </div>
+                
+                <button id="generate-btn">Generate Recipe</button>
+            </div>
+            
+            <div class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Crafting your recipe...</p>
+            </div>
+            
+            <div class="recipe-output" style="display: none;">
+                <div class="recipe-card">
+                    <h2 id="recipe-title"></h2>
+                    <p id="recipe-description" class="recipe-description"></p>
+                    
+                    <div class="recipe-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Difficulty:</span>
+                            <span id="difficulty-level"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Time:</span>
+                            <span id="preparation-time"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Servings:</span>
+                            <span id="servings"></span>
+                        </div>
+                    </div>
+
+                    <div class="recipe-sections">
+                        <div class="ingredients-section">
+                            <h3>Ingredients</h3>
+                            <ul id="ingredients-list"></ul>
+                        </div>
+                        <div class="instructions-section">
+                            <h3>Instructions</h3>
+                            <ol id="instructions-list"></ol>
+                        </div>
+                    </div>
+
+                    <div class="tips-section">
+                        <h3>Chef's Tips</h3>
+                        <ul id="chef-tips-list"></ul>
+                    </div>
+
+                    <div class="serving-section">
+                        <h3>Serving Suggestions</h3>
+                        <ul id="serving-suggestions-list"></ul>
+                    </div>
+
+                    <div class="dietary-section">
+                        <h3>Who's This Recipe For? 🤔</h3>
+                        <div class="dietary-info-container">
+                            <div class="dietary-column good-for">
+                                <div class="dietary-header">
+                                    <span class="icon">✨</span>
+                                    <h4>Perfect For</h4>
+                                </div>
+                                <ul id="can-eat-list"></ul>
+                            </div>
+                            <div class="dietary-column avoid-for">
+                                <div class="dietary-header">
+                                    <span class="icon">⚠️</span>
+                                    <h4>Better Skip</h4>
+                                </div>
+                                <ul id="avoid-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="export-btn">Export User Data</button>
+
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

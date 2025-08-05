@@ -1,0 +1,514 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #FF9D6C 0%, #BB4E75 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+.container {
+    min-height: 100vh;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+}
+
+.auth-section {
+    max-width: 400px;
+    margin: 5rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+
+.auth-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+}
+
+.auth-form input {
+    display: block;
+    width: calc(100% - 22px); /* Adjust width to account for padding and border */
+    margin: 10px auto;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.auth-form button {
+    display: block;
+    width: 100%;
+    margin: 1rem auto;
+    padding: 10px;
+    background: linear-gradient(135deg, #BB4E75 0%, #FF9D6C 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.auth-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(187, 78, 117, 0.3);
+}
+
+.auth-form a {
+    color: #BB4E75;
+    text-decoration: none;
+}
+
+.auth-form a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #f44336;
+    margin-top: 0.5rem;
+}
+
+.recipe-generator {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 3rem;
+    font-size: 1.2rem;
+}
+
+.input-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+textarea:focus {
+    border-color: #BB4E75;
+    outline: none;
+    box-shadow: 0 0 10px rgba(187, 78, 117, 0.2);
+}
+
+.or-divider {
+    text-align: center;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.or-divider::before,
+.or-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.or-divider::before { left: 0; }
+.or-divider::after { right: 0; }
+
+.or-divider span {
+    background: white;
+    padding: 0 1rem;
+    color: #666;
+}
+
+.image-upload {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #fff5f8 0%, #fff 100%);
+    border: 2px dashed #BB4E75;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(187, 78, 117, 0.1);
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #fff 0%, #fff5f8 100%);
+    border-color: #FF9D6C;
+    box-shadow: 0 8px 20px rgba(187, 78, 117, 0.15);
+}
+
+.upload-icon {
+    font-size: 2rem;
+    margin-right: 1rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+#image-input {
+    display: none;
+}
+
+.upload-btn.has-image {
+    background: linear-gradient(135deg, #e0f7e0 0%, #fff 100%);
+    border-color: #4CAF50;
+}
+
+.upload-btn.has-image .upload-icon {
+    content: '✅';
+}
+
+#generate-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #BB4E75 0%, #FF9D6C 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(187, 78, 117, 0.3);
+}
+
+.loading-spinner {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #BB4E75;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.recipe-output {
+    margin-top: 3rem;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.recipe-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+}
+
+.recipe-sections {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+.ingredients-section,
+.instructions-section,
+.dietary-section {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.ingredients-section:hover,
+.instructions-section:hover,
+.dietary-section:hover {
+    transform: translateY(-5px);
+}
+
+.ingredients-section h3,
+.instructions-section h3,
+.dietary-section h3 {
+    color: #BB4E75;
+    margin-bottom: 1rem;
+}
+
+.dietary-section {
+    margin-top: 2rem;
+    padding: 2rem;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #fff5f8 0%, #fff 100%);
+    box-shadow: 0 10px 30px rgba(187, 78, 117, 0.1);
+}
+
+.dietary-section h3 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.dietary-info-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.dietary-column {
+    padding: 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.dietary-column:hover {
+    transform: translateY(-5px);
+}
+
+.good-for {
+    background: linear-gradient(135deg, #e0f7e0 0%, #f7f7f7 100%);
+    border-left: 4px solid #4CAF50;
+}
+
+.avoid-for {
+    background: linear-gradient(135deg, #ffebee 0%, #f7f7f7 100%);
+    border-left: 4px solid #f44336;
+}
+
+.dietary-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.1);
+}
+
+.dietary-header .icon {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+.dietary-header h4 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+#can-eat-list,
+#avoid-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#can-eat-list li,
+#avoid-list li {
+    padding: 0.5rem 0;
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+#can-eat-list li:before {
+    content: '👍';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+}
+
+#avoid-list li:before {
+    content: '🚫';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+}
+
+.recipe-description {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.recipe-meta {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #fff3f6;
+    border-radius: 8px;
+}
+
+.meta-item {
+    text-align: center;
+}
+
+.meta-label {
+    display: block;
+    color: #BB4E75;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.tips-section,
+.serving-section {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.tips-section:hover,
+.serving-section:hover {
+    transform: translateY(-5px);
+}
+
+.tips-section h3,
+.serving-section h3 {
+    color: #BB4E75;
+    margin-bottom: 1rem;
+}
+
+#chef-tips-list li,
+#serving-suggestions-list li {
+    margin-bottom: 0.8rem;
+    line-height: 1.6;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+#chef-tips-list li:before,
+#serving-suggestions-list li:before {
+    content: '👩‍🍳';
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+#serving-suggestions-list li:before {
+    content: '🍽️';
+}
+
+#ingredients-list li,
+#instructions-list li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+#export-btn {
+    display: block;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#export-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px)
+
+}
+@media (max-width: 768px) {
+    .recipe-sections {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .container {
+        padding: 1rem;
+    }
+    
+    .recipe-generator {
+        padding: 1rem;
+    }
+    
+    .dietary-info-container {
+        grid-template-columns: 1fr;
+    }
+}
+#export-all-btn {
+    display: block;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#export-all-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px)
+
+}
