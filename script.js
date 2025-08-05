@@ -1,4 +1,4 @@
-const API_KEY = "AIzaSyBdQhVrqtuyu7E8XHn8Abk8ggLUb_0qB9g";
+const API_KEY = "AIzaSyCJGB5_n4hUOhgRGd3kyjlG8_7B37T0JlU";
 
 document.addEventListener('DOMContentLoaded', () => {
     // Auth Elements
